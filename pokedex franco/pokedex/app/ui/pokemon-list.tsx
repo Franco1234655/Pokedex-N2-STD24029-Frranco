@@ -1,8 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 
-export default function PokemonList({ pokemons }: { pokemons: { name: string }[] }) {
+function getId(url: string) {
+  return url.split('/').filter(Boolean).pop()
+}
+
+export default function PokemonList({ pokemons }: { pokemons: { name: string; url: string }[] }) {
   const [search, setSearch] = useState('')
   const [favorites, setFavorites] = useState<string[]>([])
   const [onlyFavorites, setOnlyFavorites] = useState(false)
@@ -50,7 +55,15 @@ export default function PokemonList({ pokemons }: { pokemons: { name: string }[]
             key={p.name}
             className="flex items-center justify-between rounded border border-gray-300 px-3 py-2 capitalize"
           >
-            {p.name}
+            <div className="flex items-center gap-3">
+              <Image
+                src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${getId(p.url)}.png`}
+                alt={p.name}
+                width={56}
+                height={56}
+              />
+              {p.name}
+            </div>
             <button
               className="text-xl"
               onClick={() => toggleFavorite(p.name)}
