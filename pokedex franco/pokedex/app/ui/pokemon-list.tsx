@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 function getId(url: string) {
   return url.split('/').filter(Boolean).pop()
@@ -62,7 +63,9 @@ export default function PokemonList({ pokemons }: { pokemons: { name: string; ur
                 width={56}
                 height={56}
               />
-              {p.name}
+              <Link href={`/pokemon/${getId(p.url)}`} className="hover:underline">
+                {p.name}
+              </Link>
             </div>
             <button
               className="text-xl"
